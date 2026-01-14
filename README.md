@@ -63,4 +63,4 @@ El proyecto utiliza una relación de **Uno a Muchos** (`@OneToMany` / `@ManyToOn
 ---
 
 ## 👨‍💻 Autor
-Desarrollado por **CarlosS13** como parte del programa Alura Latam - G6.
+Desarrollado por **CarlosS13** como parte del programa Alura Latam - G9.
