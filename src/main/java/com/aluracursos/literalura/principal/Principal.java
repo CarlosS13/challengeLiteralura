@@ -80,11 +80,17 @@ public class Principal {
                 .findFirst();
 
         if (libroBuscado.isPresent()) {
-            System.out.println("Libro Encontrado: ");
-            System.out.println(libroBuscado.get());
-            Libro libro = new Libro(libroBuscado.get());
-            repositorio.save(libro);
-            System.out.println("¡Libro guardado en la base de datos!");
+            DatosLibro datos = libroBuscado.get();
+            boolean yaExiste = repositorio.existsByTitulo(datos.titulo());
+
+            if (yaExiste) {
+                System.out.println("No se puede registrar el mismo libro más de una vez.");
+            } else {
+                Libro libro = new Libro(datos);
+                repositorio.save(libro);
+                System.out.println("Libro Encontrado y Guardado: ");
+                System.out.println(libro);
+            }
         } else {
             System.out.println("Libro no encontrado");
         }

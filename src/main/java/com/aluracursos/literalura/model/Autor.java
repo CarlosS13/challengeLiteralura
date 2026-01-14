@@ -58,8 +58,16 @@ public class Autor {
 
     @Override
     public String toString() {
-        return  nombre + '\'' +
-                ", fechaDeNacimiento=" + fechaDeNacimiento +
-                ", fechaDeFallecimiento=" + fechaDeFallecimiento;
+        String nombresLibros = (libros != null)
+                ? libros.stream()
+                .map(Libro::getTitulo)
+                .toList()
+                .toString()
+                : "[]";
+
+        return "\nAutor: " + nombre +
+                "\nFecha de nacimiento: " + (fechaDeNacimiento != null ? fechaDeNacimiento : "N/A") +
+                "\nFecha de fallecimiento: " + (fechaDeFallecimiento != null ? fechaDeFallecimiento : "N/A") +
+                "\nLibros: " + nombresLibros + "\n";
     }
 }

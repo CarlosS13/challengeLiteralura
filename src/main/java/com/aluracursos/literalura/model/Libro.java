@@ -60,9 +60,11 @@ public class Libro {
 
     @Override
     public String toString() {
-        return "Libro "+"titulo='" + titulo + '\'' +
-                ", autor=" + autor +
-                ", idioma='" + idioma + '\'' +
-                ", numeroDeDescargas=" + numeroDeDescargas;
+        return "------- Libro -------" + "\n" +
+                "Título: " + titulo + "\n" +
+                "Autor: " + (autor != null ? autor.getNombre() : "Desconocido") + "\n" +
+                "Idioma: " + idioma + "\n" +
+                "Número de descargas: " + numeroDeDescargas + "\n" +
+                "---------------------" + "\n";
     }
 }
