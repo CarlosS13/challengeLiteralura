@@ -8,6 +8,6 @@ import java.util.List;
 
 public interface AutorRepository extends JpaRepository<Autor, Long> {
 
-    @Query("SELECT a FROM Autor a WHERE a.fechaDeNacimiento < :año AND a.fechaDeFallecimiento > :año")
+    @Query("SELECT a FROM Autor a WHERE a.fechaDeNacimiento <= :año AND a.fechaDeFallecimiento >= :año")
     List<Autor> autoresPorAño(int año);
 }
